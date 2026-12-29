@@ -33,18 +33,18 @@ Every repository in `blood-finance` is held to the same reproducible local verif
   - `blood-ledger`: **92.99%** (292/314) · `blood-x402`: **88.60%** (171/193) · `blood-iso8583`: **91.25%** (240/263) · `tigerblood`: **91.15%** (175/192) · `blood-iso20022`: **70.01%** unfiltered (1,074/1,534; 87.6% on `xml`/`messages`/`types`, 57.06% on the static `ids.blood` country/IBAN table) — **1,952 / 2,496 (78.21% raw)** across the full unfiltered suite.
 - **Zero-float money & fail-closed parsers:** Integer minor units or `U128` everywhere; malformed wire inputs fail explicitly rather than silently truncating.
 
-## Public Wave 2 Roadmap *(Planned / Community Input Welcome)*
+## Public Roadmap: Waves 2–5 *(Planned / Community Input Welcome)*
 
-We plan to build Wave 2 incrementally in small sub-waves rather than rushing unverified code. Nothing below ships until it passes our `caps: []` (for pure kernels/codecs; separately reviewed grants for networked adapters), `--guard=underflow`/`--asan`, `--fuzz`, and [`blood-mutants`](https://github.com/jackrdye/blood-mutants) verification gates.
+We build incrementally in small, dependency-ordered waves — decoupled fast local builds with staggered public releases — rather than dumping unverified repositories. Nothing ships until it passes `caps: []` (for pure kernels/codecs; separately reviewed grants for networked adapters), `--guard=underflow`/`--asan`, `--fuzz 5s`, dual-model review, and [`blood-mutants`](https://github.com/jackrdye/blood-mutants) verification gates.
 
-**Have a rail priority, spec edge case, or RFC suggestion?** Open an issue or join **[`blood-finance` Discussions](https://github.com/orgs/blood-finance/discussions)** *(enable org Discussions in GitHub Org Settings)*.
+**Have a rail priority, spec edge case, or RFC suggestion?** Open an issue or join **[`blood-finance` Discussions](https://github.com/orgs/blood-finance/discussions)**.
 
-| Track | Planned Repositories | Focus |
-| :--- | :--- | :--- |
-| **Payments & Banking** | `blood-nacha`, `blood-swift-mt`, `blood-emv`, `blood-pci`, `blood-local-rails`, `blood-reconcile` | US ACH batch files, legacy SWIFT MT103/MT940, EMV BER-TLV (DE55), PCI masking/Luhn/BIN primitives, regional rails (NPP/FedNow/SEPA/FPS), deterministic multi-rail ledger reconciliation |
-| **Markets & Treasury** | `blood-fix`, `blood-orderbook`, `blood-fx`, `blood-billing`, `blood-risk` | FIX 4.2/4.4/5.0 wire codec, deterministic price-time CLOB matching engine, integer FX quoting & triangulation, recurring billing/invoicing state machines, deterministic pre-trade & velocity risk limits |
-| **Crypto & Commerce** | `blood-eth-abi`, `blood-hdwallet`, `blood-l402`, `blood-psp-webhooks` | Strict Solidity ABI/RLP codec, BIP-32/39/44 `caps: []` offline HD derivation, Lightning L402 HTTP payment protocol, PSP webhook signature verification (Stripe/Adyen/Checkout) |
-| **Consensus** | `blood-vsr` | Pure deterministic Viewstamped Replication (VSR) protocol state machine (`caps: []`) to power multi-node `tigerblood` clusters |
+| Wave | Planned Repositories | Focus & Dependency Rationale |
+| :---: | :--- | :--- |
+| **Wave 2** | `blood-pci`, `blood-orderbook`, `blood-fix`, `blood-vsr` | Core zero-dependency primitives & distributed consensus: PCI Luhn/BIN/masking foundation, deterministic CLOB matching engine, FIX 4.2/4.4/5.0 wire codec, and pure `caps: []` Viewstamped Replication (VSR) for `tigerblood` clusters |
+| **Wave 3** | `blood-eth-abi`, `blood-hdwallet`, `blood-l402`, `blood-psp-webhooks` | Crypto & commerce rails: Solidity ABI/RLP codec (enabling ERC-1271/6492 in `blood-x402`), offline BIP-32/39/44 HD derivation, Lightning L402 HTTP 402 protocol, and PSP webhook signature verification |
+| **Wave 4** | `blood-fx`, `blood-billing`, `blood-reconcile`, `blood-risk` | Treasury, pricing & risk layers composing `blood-ledger` + `blood-orderbook`: integer FX quoting/triangulation, deterministic subscription/usage billing, multi-rail settlement reconciliation, and deterministic pre-trade/velocity risk controls |
+| **Wave 5** | `blood-nacha`, `blood-swift-mt`, `blood-emv`, `blood-local-rails` | Regional & legacy banking rails composing `blood-pci` + `blood-iso20022` + `blood-iso8583`: US ACH NACHA files, SWIFT MT103/MT940, EMV BER-TLV (DE55), and regional profiles (NPP/FedNow/SEPA/FPS) |
 
 ## Contributing & Security
 
