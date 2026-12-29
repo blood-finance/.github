@@ -12,10 +12,10 @@ Every core library in `blood-finance` compiles with **`caps: []`** in `package.b
 
 | Repository | Purpose | Capabilities | Install |
 | :--- | :--- | :--- | :--- |
-| **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** | Deterministic double-entry accounting kernel (`U128`, linked atomic batches, 2-phase holds, CRC-32 WAL codec) | `caps: []` | `blood pkg add github:blood-finance/blood-ledger@v0.1.0` |
-| **[`blood-x402`](https://github.com/blood-finance/blood-x402)** | HTTP 402 agentic stablecoin payments (`x402_core` zero-FFI offline EIP-3009 signer + `x402_http` spend-capped client/paywall) | `x402_core`: `caps: []` / `x402_http`: `[.Net, .Clock]` | `blood pkg add github:blood-finance/blood-x402@v0.1.0 --path packages/x402-core` |
-| **[`blood-iso20022`](https://github.com/blood-finance/blood-iso20022)** | Integer-exact ISO 20022 real-time bank rails XML (`pacs.008`, `pacs.002`, `camt.053`/`054`, `pain.001`) with hard XXE rejection | `caps: []` | `blood pkg add github:blood-finance/blood-iso20022@v0.1.0` |
-| **[`blood-iso8583`](https://github.com/blood-finance/blood-iso8583)** | Card-network 1987/1993 128-bit bitmap & ASCII/BCD codec with PCI-safe PAN/Track/PIN redaction by default | `caps: []` | `blood pkg add github:blood-finance/blood-iso8583@v0.1.0` |
+| **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** | Deterministic double-entry accounting kernel (`U128`, linked atomic batches, 2-phase holds, CRC-32 WAL codec) | `caps: []` | `blood pkg add github:blood-finance/blood-ledger@v0.1.0 --name blood_ledger` |
+| **[`blood-x402`](https://github.com/blood-finance/blood-x402)** | HTTP 402 agentic stablecoin payments (`x402_core` zero-FFI offline EIP-3009 signer + `x402_http` spend-capped client/paywall) | `x402_core`: `caps: []` / `x402_http`: `[.Net, .Clock]` | `blood pkg add github:blood-finance/blood-x402@v0.1.0 --path packages/x402-core --name x402_core` |
+| **[`blood-iso20022`](https://github.com/blood-finance/blood-iso20022)** | Integer-exact ISO 20022 real-time bank rails XML (`pacs.008`, `pacs.002`, `camt.053`/`054`, `pain.001`) with hard XXE rejection | `caps: []` | `blood pkg add github:blood-finance/blood-iso20022@v0.1.0 --name blood_iso20022` |
+| **[`blood-iso8583`](https://github.com/blood-finance/blood-iso8583)** | Card-network 1987 128-bit bitmap & ASCII/BCD codec with PCI-safe PAN/Track/PIN redaction by default | `caps: []` | `blood pkg add github:blood-finance/blood-iso8583@v0.1.0 --name blood_iso8583` |
 
 ### Tier 2 — Standalone Server & VOPR Simulator
 
