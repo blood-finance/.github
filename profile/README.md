@@ -1,55 +1,70 @@
 # `blood-finance`
 
-**Open-source financial & payment rail primitives written in [Blood](https://github.com/anomalyco/blood).**
+**Open-source financial, market, crypto, and payment-rail primitives written in [Blood](https://github.com/anomalyco/blood).**
 
-Every core library in `blood-finance` declares **`caps: []`** in `package.blood` with zero production `needs { ... }` host services — keeping pure accounting engines, offline EIP-3009 signers, and hostile wire parsers explicitly separated from `.Net`, `.Fs`, `.Clock`, `.Env`, and `.Process` host access *(per Blood's package guide, `caps` constrains ambient host provisioning and dependency grants; caller-injected services and `std.perf.now_ns()`/`dbg` sit outside manifest caps, and our pure libraries declare zero host-service `needs`)*.
+Every core library in `blood-finance` declares **`caps: []`** in `package.blood` with zero production `needs { ... }` host services — keeping pure accounting engines, offline signers, matching engines, consensus state machines, and hostile wire parsers explicitly separated from `.Net`, `.Fs`, `.Clock`, `.Env`, and `.Process` host access *(per Blood's package guide, `caps` constrains ambient host provisioning and dependency grants; caller-injected services and `std.perf.now_ns()`/`dbg` sit outside manifest caps, and our pure libraries declare zero host-service `needs`)*.
 
 > **Experimental / Pre-Alpha:** Built on pre-alpha `anomalyco/blood` (`v0.0.26`). All repositories are unaudited and intended for ecosystem engineering, testing, and research — not production real-money workloads yet.
 
-## The 2-Tier Architecture (Wave 1)
+## Repository Suite (`v0.1.0` — 21 Repositories Live)
 
-### Tier 1 — Pure Base-Layer Primitives (`caps: []`)
+### Core Accounting, Server & Consensus
 
-| Repository | Purpose | Capabilities | Install |
-| :--- | :--- | :--- | :--- |
-| **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** | Deterministic double-entry accounting kernel (`U128`, linked atomic batches, 2-phase holds, chained WAL v2 codec with 16-bit truncated CRC-32 header check + IEEE CRC-32 frame check) | `caps: []` | `blood pkg add github:blood-finance/blood-ledger@v0.1.0 --name blood_ledger` |
-| **[`blood-x402`](https://github.com/blood-finance/blood-x402)** | HTTP 402 (exact-EVM x402 v1 subset) agentic stablecoin payments (`x402_core` zero-FFI offline EIP-3009 signer + `x402_http` service-injected spend-capped client/paywall) | `x402_core`: `caps: []`<br/>`x402_http`: `caps: []` *(service-injected)* | `blood pkg add github:blood-finance/blood-x402@v0.1.0 --path packages/x402-core --name x402_core` |
-| **[`blood-iso20022`](https://github.com/blood-finance/blood-iso20022)** | Integer-exact ISO 20022 real-time bank rails XML subset (`pacs.008`, `pacs.002`, `camt.053`/`054`, `pain.001`) with hard XXE rejection | `caps: []` | `blood pkg add github:blood-finance/blood-iso20022@v0.1.0 --name blood_iso20022` |
-| **[`blood-iso8583`](https://github.com/blood-finance/blood-iso8583)** | Card-network ISO 8583:1987 128-bit bitmap & ASCII/BCD codec with default display masking of PAN/Track/PIN/EMV under `Spec.iso_1987_default()` | `caps: []` | `blood pkg add github:blood-finance/blood-iso8583@v0.1.0 --name blood_iso8583` |
+| Repository | Purpose | Caps | Install |
+| :--- | :--- | :---: | :--- |
+| **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** | Deterministic double-entry accounting kernel (`U128`, atomic batches, 2-phase holds, chained WAL v2 + CRC-32) | `caps: []` | `blood pkg add github:blood-finance/blood-ledger@v0.1.0 --name blood_ledger` |
+| **[`tigerblood`](https://github.com/blood-finance/tigerblood)** | Standalone TigerBeetle-inspired (unaffiliated) accounting server (`SyncMode.Stable` WAL v2, `TGBL` TCP server/client, VOPR fault sim) | `.Fs`, `.Net`, `.Stdio`, `.Env`, `.Process` | Built on `blood-ledger@v0.1.0` |
+| **[`blood-vsr`](https://github.com/blood-finance/blood-vsr)** | Pure deterministic Viewstamped Replication (VSR) consensus state machine + multi-node VOPR simulator | `caps: []` | `blood pkg add github:blood-finance/blood-vsr@v0.1.0 --name blood_vsr` |
 
-### Tier 2 — Standalone Server & VOPR Simulator
+### Markets, Trading, Treasury & Risk
 
-| Repository | Purpose | Built On |
-| :--- | :--- | :--- |
-| **[`tigerblood`](https://github.com/blood-finance/tigerblood)** | Standalone TigerBeetle-inspired (unaffiliated) accounting server (exclusive-locked durable `SyncMode.Stable` WAL v2, `TGBL` binary TCP server/client, and deterministic VOPR fault simulator) | `github:blood-finance/blood-ledger@v0.1.0` (`caps: []`) |
+| Repository | Purpose | Caps | Install |
+| :--- | :--- | :---: | :--- |
+| **[`blood-orderbook`](https://github.com/blood-finance/blood-orderbook)** | Deterministic integer-tick price-time priority CLOB matching engine (Limit/Market/IOC/FOK/Post-Only/STP) + Rust/Python `bench/compare/` | `caps: []` | `blood pkg add github:blood-finance/blood-orderbook@v0.1.0 --name blood_orderbook` |
+| **[`blood-fix`](https://github.com/blood-finance/blood-fix)** | Strict FIX 4.2/4.4/FIXT.1.1 SOH tag-value parser, typed order/execution codecs, integer `Decimal`, session state machine + Rust/Python `bench/compare/` | `caps: []` | `blood pkg add github:blood-finance/blood-fix@v0.1.0 --name blood_fix` |
+| **[`blood-fx`](https://github.com/blood-finance/blood-fx)** | Scaled integer (`10^9`) FX conversion, 128-bit rounding (`Floor`/`Ceil`/`HalfUp`/`HalfEven`), exact rational multi-hop triangulation | `caps: []` | `blood pkg add github:blood-finance/blood-fx@v0.1.0 --name blood_fx` |
+| **[`blood-billing`](https://github.com/blood-finance/blood-billing)** | Monotonic subscription/dunning state machine, 128-bit integer proration, graduated/volume metering, balanced double-entry invoices | `caps: []` | `blood pkg add github:blood-finance/blood-billing@v0.1.0 --name blood_billing` |
+| **[`blood-reconcile`](https://github.com/blood-finance/blood-reconcile)** | Deterministic permutation-invariant three-way settlement reconciliation with break classification & exact conservation proofs | `caps: []` | `blood pkg add github:blood-finance/blood-reconcile@v0.1.0 --name blood_reconcile` |
+| **[`blood-risk`](https://github.com/blood-finance/blood-risk)** | Fail-closed sliding-window velocity & exposure pre-trade/payment risk engine with ISO-3166 country checks | `caps: []` | `blood pkg add github:blood-finance/blood-risk@v0.1.0 --name blood_risk` |
+
+### Banking, Cards & Payment Rails
+
+| Repository | Purpose | Caps | Install |
+| :--- | :--- | :---: | :--- |
+| **[`blood-iso20022`](https://github.com/blood-finance/blood-iso20022)** | Integer-exact ISO 20022 XML subset (`pacs.008`, `pacs.002`, `camt.053`/`054`, `pain.001`) with hard XXE rejection + Rust/Python `bench/compare/` | `caps: []` | `blood pkg add github:blood-finance/blood-iso20022@v0.1.0 --name blood_iso20022` |
+| **[`blood-iso8583`](https://github.com/blood-finance/blood-iso8583)** | Card-network ISO 8583:1987 128-bit bitmap & ASCII/BCD codec with default PAN/Track/PIN/EMV display masking + Rust/Python `bench/compare/` | `caps: []` | `blood pkg add github:blood-finance/blood-iso8583@v0.1.0 --name blood_iso8583` |
+| **[`blood-pci`](https://github.com/blood-finance/blood-pci)** | Luhn/mod-10 validation, BIN/IIN classification, fail-closed monotonic PAN/CVV/Track redaction | `caps: []` | `blood pkg add github:blood-finance/blood-pci@v0.1.0 --name blood_pci` |
+| **[`blood-emv`](https://github.com/blood-finance/blood-emv)** | Canonical EMV BER-TLV (DE55) parser/encoder with depth/node DoS caps, 39-tag registry, and fail-closed allowlist PCI redaction | `caps: []` | `blood pkg add github:blood-finance/blood-emv@v0.1.0 --name blood_emv` |
+| **[`blood-nacha`](https://github.com/blood-finance/blood-nacha)** | Strict 94-byte US ACH NACHA fixed-width codec (Records `1`/`5`/`6`/`7`/`8`/`9`, ABA checksum, blocking factor 10, exact mod-`10^10` entry hash) | `caps: []` | `blood pkg add github:blood-finance/blood-nacha@v0.1.0 --name blood_nacha` |
+| **[`blood-swift-mt`](https://github.com/blood-finance/blood-swift-mt)** | Strict SWIFT FIN Blocks 1–5, fail-closed MT103 & MT940/950 integer codecs, 128-bit balance conservation, CBPR+ `pacs.008` projection | `caps: []` | `blood pkg add github:blood-finance/blood-swift-mt@v0.1.0 --name blood_swift_mt` |
+| **[`blood-local-rails`](https://github.com/blood-finance/blood-local-rails)** | Regional instant-rail validators & ISO 20022 profiles: AU NPP/Osko (BSB/PayID/ABN), US FedNow (`FDN`)/RTP, 41-country EPC SEPA Inst, UK FPS | `caps: []` | `blood pkg add github:blood-finance/blood-local-rails@v0.1.0 --name blood_local_rails` |
+
+### Crypto, Agentic Payments & Webhooks
+
+| Repository | Purpose | Caps | Install |
+| :--- | :--- | :---: | :--- |
+| **[`blood-x402`](https://github.com/blood-finance/blood-x402)** | HTTP 402 (exact-EVM x402 v1 subset) agentic stablecoin payments (`x402_core` offline EIP-3009 signer + `x402_http` spend-capped paywall/client) | `caps: []` *(service-injected)* | `blood pkg add github:blood-finance/blood-x402@v0.1.1 --path packages/x402-core --name x402_core` |
+| **[`blood-l402`](https://github.com/blood-finance/blood-l402)** | Lightning HTTP 402 (L402/LSAT) v0 macaroons, BOLT-11 `payment_hash` constant-time binding, HTTPS gate, `401`/`402` paywall | `caps: []` *(service-injected)* | `blood pkg add github:blood-finance/blood-l402@v0.1.0 --name blood_l402` |
+| **[`blood-eth-abi`](https://github.com/blood-finance/blood-eth-abi)** | Anti-malleability Solidity ABI v2 codec (non-overlapping tight-packed offsets, bounded size/depth) + canonical Ethereum RLP | `caps: []` | `blood pkg add github:blood-finance/blood-eth-abi@v0.1.0 --name blood_eth_abi` |
+| **[`blood-hdwallet`](https://github.com/blood-finance/blood-hdwallet)** | Offline BIP-39 PBKDF2-HMAC-SHA512 + BIP-32/44 secp256k1 derivation, RIPEMD-160, bounded Base58Check, `linear struct` secret hygiene | `caps: []` | `blood pkg add github:blood-finance/blood-hdwallet@v0.1.0 --name blood_hdwallet` |
+| **[`blood-psp-webhooks`](https://github.com/blood-finance/blood-psp-webhooks)** | Constant-time webhook signature & explicit `now_unix` replay-window verification for Stripe, Standard Webhooks (Svix), GitHub, Shopify, and Adyen | `caps: []` | `blood pkg add github:blood-finance/blood-psp-webhooks@v0.1.0 --name blood_psp_webhooks` |
 
 ## Verification & Engineering Standards
 
 Every repository in `blood-finance` is held to the same reproducible local verification bar on Blood `0.0.26`:
 
-- **Capability isolation:** `caps: []` and zero production host-service `needs` on all pure financial kernels, wire parsers, and offline signers.
-- **Sanitizers & timed VM fuzzing:** Verified clean under `blood check --all-errors`, `blood lint`, `blood test`, `--release --engine native`, `--release --guard=underflow`, `--release --asan`, and timed `blood test --fuzz 5s` runs (zero failures).
-- **Unfiltered mutation testing via [`jackrdye/blood-mutants`](https://github.com/jackrdye/blood-mutants):** Measured across all 5 Wave 1 repos (unfiltered default run, `--workers 8`, 0 unviable/compile-error mutants across 2,496 generated mutants, 4 timeouts counted as kills):
-  - `blood-ledger`: **92.99%** (292/314) · `blood-x402`: **88.60%** (171/193) · `blood-iso8583`: **91.25%** (240/263) · `tigerblood`: **91.15%** (175/192) · `blood-iso20022`: **70.01%** unfiltered (1,074/1,534; 87.6% on `xml`/`messages`/`types`, 57.06% on the static `ids.blood` country/IBAN table) — **1,952 / 2,496 (78.21% raw)** across the full unfiltered suite.
-- **Zero-float money & fail-closed parsers:** Integer minor units or `U128` everywhere; malformed wire inputs fail explicitly rather than silently truncating.
-
-## Public Roadmap: Waves 2–5 *(Planned / Community Input Welcome)*
-
-We build incrementally in small, dependency-ordered waves — decoupled fast local builds with staggered public releases — rather than dumping unverified repositories. Nothing ships until it passes `caps: []` (for pure kernels/codecs; separately reviewed grants for networked adapters), `--guard=underflow`/`--asan`, `--fuzz 5s`, dual-model review, and [`blood-mutants`](https://github.com/jackrdye/blood-mutants) verification gates.
+- **Capability isolation:** `caps: []` and zero production host-service `needs` across all 20 library packages (`tigerblood` explicitly scopes its server grants).
+- **Sanitizers & timed VM fuzzing:** Verified clean under `blood check --all-errors`, `blood lint` (`0 findings`, `{"lexicon": true}`), `blood test` (VM, `--release --engine native`, `--release --guard=underflow`, `--release --asan`), and `blood test --fuzz 5s`.
+- **Unfiltered mutation testing via [`jackrdye/blood-mutants`](https://github.com/jackrdye/blood-mutants):** Pure-Blood parallel mutation runner verified across all 21 repositories with **0 unviable/compile-error mutants** (every Wave 2–5 repo achieves **93.1%–100.0%** kill rates; **97.12% aggregate** across 3,261 Wave 2–5 mutants).
+- **Apples-to-apples benchmarks (`bench/compare/`):** Reproducible Blood `-O3` vs. Rust `-O3` vs. Python harnesses on `blood-ledger`, `blood-iso8583`, `blood-iso20022`, `blood-orderbook`, and `blood-fix` with explicit methodology caveats.
+- **Zero-float money & fail-closed parsers:** Integer minor units or `U128`/exact rationals everywhere; malformed wire inputs fail explicitly rather than silently truncating.
 
 **Have a rail priority, spec edge case, or RFC suggestion?** Open an issue or join **[`blood-finance` Discussions](https://github.com/orgs/blood-finance/discussions)**.
-
-| Wave | Planned Repositories | Focus & Dependency Rationale |
-| :---: | :--- | :--- |
-| **Wave 2** | `blood-pci`, `blood-orderbook`, `blood-fix`, `blood-vsr` | Core zero-dependency primitives & distributed consensus: PCI Luhn/BIN/masking foundation, deterministic CLOB matching engine, FIX 4.2/4.4/5.0 wire codec, and pure `caps: []` Viewstamped Replication (VSR) for `tigerblood` clusters |
-| **Wave 3** | `blood-eth-abi`, `blood-hdwallet`, `blood-l402`, `blood-psp-webhooks` | Crypto & commerce rails: Solidity ABI/RLP codec (enabling ERC-1271/6492 in `blood-x402`), offline BIP-32/39/44 HD derivation, Lightning L402 HTTP 402 protocol, and PSP webhook signature verification |
-| **Wave 4** | `blood-fx`, `blood-billing`, `blood-reconcile`, `blood-risk` | Treasury, pricing & risk layers composing `blood-ledger` + `blood-orderbook`: integer FX quoting/triangulation, deterministic subscription/usage billing, multi-rail settlement reconciliation, and deterministic pre-trade/velocity risk controls |
-| **Wave 5** | `blood-nacha`, `blood-swift-mt`, `blood-emv`, `blood-local-rails` | Regional & legacy banking rails composing `blood-pci` + `blood-iso20022` + `blood-iso8583`: US ACH NACHA files, SWIFT MT103/MT940, EMV BER-TLV (DE55), and regional profiles (NPP/FedNow/SEPA/FPS) |
 
 ## Contributing & Security
 
 - Read [CONTRIBUTING.md](https://github.com/blood-finance/.github/blob/main/CONTRIBUTING.md) for local verification commands, capability rules, and PR expectations.
-- Report security issues privately following [SECURITY.md](https://github.com/blood-finance/.github/blob/main/SECURITY.md) — never open public issues for exploitable bugs.
+- Report security issues privately following [SECURITY.md](https://github.com/blood-finance/.github/blob/main/SECURITY.md) (Private Vulnerability Reporting is enabled on every repository).
 
 ## License
 
