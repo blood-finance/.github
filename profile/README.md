@@ -13,7 +13,7 @@ Every core library in `blood-finance` declares **`caps: []`** in `package.blood`
 | Repository | Purpose | Caps | Install |
 | :--- | :--- | :---: | :--- |
 | **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** | Deterministic double-entry accounting kernel (`U128`, atomic batches, 2-phase holds, chained WAL v2 + CRC-32) | `caps: []` | `blood pkg add github:blood-finance/blood-ledger@v0.1.0 --name blood_ledger` |
-| **[`tigerblood`](https://github.com/blood-finance/tigerblood)** | Standalone TigerBeetle-inspired (unaffiliated) accounting server (`SyncMode.Stable` WAL v2, `TGBL` TCP server/client, VOPR fault sim) | `.Fs`, `.Net`, `.Stdio`, `.Env`, `.Process` | Built on `blood-ledger@v0.1.0` |
+| **[`tigerblood`](https://github.com/blood-finance/tigerblood)** | Standalone TigerBeetle-inspired (unaffiliated) accounting server (`v0.2.0`: 3-node/5-node `blood-vsr` replicated cluster + multi-node VOPR, `SyncMode.Stable` WAL v2, `TGBL` TCP server) | `.Fs`, `.Net`, `.Stdio`, `.Env` | Built on `blood-ledger@v0.1.0` + `blood-vsr@v0.1.0` |
 | **[`blood-vsr`](https://github.com/blood-finance/blood-vsr)** | Pure deterministic Viewstamped Replication (VSR) consensus state machine + multi-node VOPR simulator | `caps: []` | `blood pkg add github:blood-finance/blood-vsr@v0.1.0 --name blood_vsr` |
 
 ### Markets, Trading, Treasury & Risk
