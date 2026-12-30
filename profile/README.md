@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/anomalyco/blood"><img src="https://img.shields.io/badge/Blood-0.0.26-dc2626?style=flat-square" alt="Blood 0.0.26" /></a>
+  <a href="https://github.com/anomalyco/blood"><img src="https://img.shields.io/badge/Blood-0.0.28-dc2626?style=flat-square" alt="Blood 0.0.28" /></a>
   <img src="https://img.shields.io/badge/core%20libs-caps%3A%20%5B%5D-dc2626?style=flat-square" alt="caps: [] core libraries" />
-  <a href="#full-repository-catalog"><img src="https://img.shields.io/badge/packages-26%20live-161b22?style=flat-square" alt="26 live packages" /></a>
+  <a href="#full-repository-catalog"><img src="https://img.shields.io/badge/packages-27%20live-161b22?style=flat-square" alt="27 live packages" /></a>
   <a href="https://github.com/blood-finance/.github/blob/main/LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-1f6feb?style=flat-square" alt="MIT OR Apache-2.0" /></a>
   <a href="https://github.com/orgs/blood-finance/discussions"><img src="https://img.shields.io/badge/GitHub-Discussions-238636?style=flat-square" alt="Discussions" /></a>
 </p>
@@ -20,7 +20,7 @@
   <a href="#replay-in-3-commands">Quickstart</a> ·
   <a href="#native--o3-benchmarks">Benchmarks</a> ·
   <a href="#why-blood">Why Blood?</a> ·
-  <a href="#full-repository-catalog">All 26 Repositories</a> ·
+  <a href="#full-repository-catalog">All 27 Repositories</a> ·
   <a href="https://github.com/orgs/blood-finance/discussions">Discussions</a>
 </p>
 
@@ -35,6 +35,7 @@
 
 | Repository | What You Can Verify in 10 Seconds | Key Proof |
 | :--- | :--- | :--- |
+| **[`blood-evm`](https://github.com/blood-finance/blood-evm)** | Pure `caps: []` **Cancun Ethereum Virtual Machine**, 423 KiB CLI tracer & **112 KiB 0-import WASM** (`revm v19.7.0` bit-for-bit parity on 5 Cancun workloads) | **61/61 ETH VMTests** · `0.57×–1.08×` vs hoisted `revm` · `85.64%` core mutants |
 | **[`blood-exchange`](https://github.com/blood-finance/blood-exchange)** | Integrated **Cash Equities** (OUCH → 2PC Ledger → CLOB → ITCH) & **Perpetual Futures** (SBE → Margin → CLOB → Funding → Liquidation) composing **7 `caps: []` deps** | Bit-for-bit genesis replay (`~1.14M orders/s` Cash) · `88.54%` mutants |
 | **[`tigerblood`](https://github.com/blood-finance/tigerblood)** | TigerBeetle-inspired accounting server & **3/5-node `blood-vsr` cluster** — crash the primary mid-flight and verify all replicas agree on 10,000 posted credits | 5 VOPR seeds / 21 crashes healed in `18ms` · `87.60%` mutants |
 | **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** | Pure `caps: []` double-entry kernel (`U128`, atomic linked batches, 2-phase holds with explicit clock expiry, chained WAL v2 + CRC-32) | 192-bit `WideSum` conservation · `92.99%` mutants |
@@ -56,7 +57,7 @@ git clone https://github.com/blood-finance/tigerblood && cd tigerblood
 blood test -k 'Primary crash'
 ```
 
-> If deterministic, capability-isolated financial infrastructure interests you, star **[`blood-exchange`](https://github.com/blood-finance/blood-exchange)**, **[`tigerblood`](https://github.com/blood-finance/tigerblood)**, or **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** to follow the build.
+> If deterministic, capability-isolated financial infrastructure interests you, star **[`blood-evm`](https://github.com/blood-finance/blood-evm)**, **[`blood-exchange`](https://github.com/blood-finance/blood-exchange)**, **[`tigerblood`](https://github.com/blood-finance/tigerblood)**, or **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** to follow the build.
 
 ## Native `-O3` Benchmarks
 
@@ -94,7 +95,7 @@ Package {
 ## Full repository catalog
 
 <details>
-<summary><strong>All Blood Finance repositories (26 packages grouped by domain)</strong></summary>
+<summary><strong>All Blood Finance repositories (27 packages grouped by domain)</strong></summary>
 
 ### Accounting, Consensus & Settlement
 - **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** — Double-entry kernel (`U128`, linked atomic batches, 2-phase holds, chained WAL v2 + CRC-32)
@@ -125,7 +126,8 @@ Package {
 - **[`blood-swift-mt`](https://github.com/blood-finance/blood-swift-mt)** — SWIFT FIN Blocks 1–5, MT103/MT940/MT950 integer codecs, 128-bit balance conservation & CBPR+ `pacs.008` mapping
 - **[`blood-local-rails`](https://github.com/blood-finance/blood-local-rails)** — Regional instant rails: AU NPP/Osko (BSB/PayID/ABN), US FedNow (`FDN`)/RTP, 41-country EPC SEPA Inst, UK FPS
 
-### Crypto, Agentic HTTP 402 & Webhooks
+### Crypto, EVM, Agentic HTTP 402 & Webhooks
+- **[`blood-evm`](https://github.com/blood-finance/blood-evm)** — Zero-capability (`caps: []`) Cancun Ethereum Virtual Machine, 423 KiB CLI tracer & 112 KiB 0-import WebAssembly engine (`61/61` ETH VMTests, `revm` parity)
 - **[`blood-x402`](https://github.com/blood-finance/blood-x402)** — Offline EIP-3009 USDC signer (`x402_core`) & spend-capped HTTP 402 client/paywall (`x402_http`)
 - **[`blood-l402`](https://github.com/blood-finance/blood-l402)** — Lightning L402/LSAT macaroons, BOLT-11 `payment_hash` binding, HTTPS gate & `401`/`402` paywall
 - **[`blood-eth-abi`](https://github.com/blood-finance/blood-eth-abi)** — Anti-malleability Solidity ABI v2 (tight-packed non-overlapping offsets) & canonical Ethereum RLP
@@ -138,6 +140,7 @@ Package {
 <summary><strong>Universal Blood tools &amp; primitives (maintained alongside <code>blood-finance</code>)</strong></summary>
 
 - **[`jackrdye/blood-mutants`](https://github.com/jackrdye/blood-mutants)** — Pure-Blood parallel mutation testing runner (`--diff`, `--workers`, `--fail-under`, `--json`)
+- **[`jackrdye/blood-u256`](https://github.com/jackrdye/blood-u256)** — Exact 256/512-bit integer arithmetic (`caps: []`, Knuth D, EVM-exact `addmod`/`mulmod`/`sdiv`/`smod`)
 - **[`jackrdye/blood-decimal`](https://github.com/jackrdye/blood-decimal)** — Exact 96-bit signed fixed-point `Decimal` (`caps: []`, 6 rounding modes, zero floats)
 - **[`jackrdye/blood-vopr`](https://github.com/jackrdye/blood-vopr)** — Reusable deterministic simulation testing & fault-injection framework (`caps: []`)
 - **[`jackrdye/blood-proptest`](https://github.com/jackrdye/blood-proptest)** — Property generators, Zeller `ddmin` shrinking & stateful model-checking (`caps: []`)
