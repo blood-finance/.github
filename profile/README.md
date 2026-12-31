@@ -10,17 +10,18 @@
 <p align="center">
   <a href="https://github.com/anomalyco/blood"><img src="https://img.shields.io/badge/Blood-0.0.28-dc2626?style=flat-square" alt="Blood 0.0.28" /></a>
   <img src="https://img.shields.io/badge/core%20libs-caps%3A%20%5B%5D-dc2626?style=flat-square" alt="caps: [] core libraries" />
-  <a href="#full-repository-catalog"><img src="https://img.shields.io/badge/packages-27%20live-161b22?style=flat-square" alt="27 live packages" /></a>
+  <a href="#full-repository-catalog"><img src="https://img.shields.io/badge/packages-29%20live-161b22?style=flat-square" alt="29 live packages" /></a>
+  <a href="https://blood-finance.github.io"><img src="https://img.shields.io/badge/Live%20WASM%20Playground-blood--finance.github.io-238636?style=flat-square" alt="Live WASM Playground" /></a>
   <a href="https://github.com/blood-finance/.github/blob/main/LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-1f6feb?style=flat-square" alt="MIT OR Apache-2.0" /></a>
-  <a href="https://github.com/orgs/blood-finance/discussions"><img src="https://img.shields.io/badge/GitHub-Discussions-238636?style=flat-square" alt="Discussions" /></a>
 </p>
 
 <p align="center">
+  <a href="https://blood-finance.github.io">Live Browser WASM</a> ·
   <a href="#flagship-stack">Flagships</a> ·
   <a href="#replay-in-3-commands">Quickstart</a> ·
   <a href="#native--o3-benchmarks">Benchmarks</a> ·
   <a href="#why-blood">Why Blood?</a> ·
-  <a href="#full-repository-catalog">All 27 Repositories</a> ·
+  <a href="#full-repository-catalog">All 29 Repositories</a> ·
   <a href="https://github.com/orgs/blood-finance/discussions">Discussions</a>
 </p>
 
@@ -29,18 +30,18 @@
 </p>
 
 > [!WARNING]
-> **Pre-alpha · Blood `0.0.26` · Unaudited.** Built for systems research, deterministic verification, and ecosystem benchmarking. Not audited — use synthetic data and no real funds.
+> **Pre-alpha · Blood `0.0.28` · Unaudited.** Built for systems research, deterministic verification, and ecosystem benchmarking. Not audited — use synthetic data and no real funds.
 
 ## Flagship Stack
 
 | Repository | What You Can Verify in 10 Seconds | Key Proof |
 | :--- | :--- | :--- |
-| **[`blood-evm`](https://github.com/blood-finance/blood-evm)** | Pure `caps: []` **Cancun Ethereum Virtual Machine**, 423 KiB CLI tracer & **112 KiB 0-import WASM** (`revm v19.7.0` bit-for-bit parity on 5 Cancun workloads) | **61/61 ETH VMTests** · `0.57×–1.08×` vs hoisted `revm` · `85.64%` core mutants |
+| **[`blood-evm`](https://github.com/blood-finance/blood-evm)** (`v0.2.0`) | Pure `caps: []` **Cancun Ethereum Virtual Machine** with **all 10 precompiles** (pure-Blood BN254 + EIP-4844 KZG), MPT state root, 665 KiB CLI & **165 KiB 0-import WASM** ([try live](https://blood-finance.github.io)) | **16,847/16,847 EEST v5.4.0 Cancun StateTests in ~2s** · `2.79×` faster BN254 pairing vs Rust `revm` · `1.16×` on 2.75M-gas loop |
+| **[`blood-solvency`](https://github.com/blood-finance/blood-solvency)** | Pure `caps: []` **Maxwell Merkle Sum Tree Proof-of-Solvency** engine + `blood-ledger` bridge & **40.5 KiB 0-import WASM** fraud catcher ([try live](https://blood-finance.github.io)) | Catches 1-unit liability shave in ~100 µs · **`92.38%` mutants** |
+| **[`blood-amm`](https://github.com/blood-finance/blood-amm)** | Pure `caps: []` **Uniswap v3 CLMM**, **Curve StableSwap** (`U512` Newton-Raphson), multi-hop router & **64.2 KiB 0-import WASM** | **`0.74×` faster than identical Rust `-O3`** on multi-tick CLMM swaps · **`91.90%` mutants** |
+| **[`tigerblood`](https://github.com/blood-finance/tigerblood)** (`v0.3.0`) | TigerBeetle-inspired accounting server with `std.sys.Poll` multiplexing, `TGB2`/`TBPR` HMAC-SHA256 auth, and **live multi-node VSR TCP cluster** + `.vsr` checkpoints | Live 3-node TCP failover + 150 seeded VOPR runs · **`88.49%` mutants** |
 | **[`blood-exchange`](https://github.com/blood-finance/blood-exchange)** | Integrated **Cash Equities** (OUCH → 2PC Ledger → CLOB → ITCH) & **Perpetual Futures** (SBE → Margin → CLOB → Funding → Liquidation) composing **7 `caps: []` deps** | Bit-for-bit genesis replay (`~1.14M orders/s` Cash) · `88.54%` mutants |
-| **[`tigerblood`](https://github.com/blood-finance/tigerblood)** | TigerBeetle-inspired accounting server & **3/5-node `blood-vsr` cluster** — crash the primary mid-flight and verify all replicas agree on 10,000 posted credits | 5 VOPR seeds / 21 crashes healed in `18ms` · `87.60%` mutants |
-| **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** | Pure `caps: []` double-entry kernel (`U128`, atomic linked batches, 2-phase holds with explicit clock expiry, chained WAL v2 + CRC-32) | 192-bit `WideSum` conservation · `92.99%` mutants |
-| **[`blood-orderbook`](https://github.com/blood-finance/blood-orderbook)** | Pure `caps: []` integer-tick price-time CLOB (`Limit`, `Market`, `IOC`, `FOK`, `PostOnly`, `STP`) with atomic Fill-or-Kill rejection | `100.00%` mutation kill rate (`126/126`) |
-| **[`blood-itch`](https://github.com/blood-finance/blood-itch) & [`blood-margin`](https://github.com/blood-finance/blood-margin)** | Nasdaq TotalView-ITCH 5.0 (`MoldUDP64`) + cross/isolated perpetual margin with zero-sum funding & explicit `protocol_dust` | `~72.6M ITCH msgs/s` · `100.00%` ITCH / `91.30%` margin mutants |
+| **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** & **[`blood-orderbook`](https://github.com/blood-finance/blood-orderbook)** | Pure `caps: []` double-entry kernel (2-phase holds, WAL v2, 192-bit `WideSum`) + integer-tick price-time CLOB (`Limit`/`Market`/`IOC`/`FOK`/`PostOnly`/`STP`) | `92.99%` ledger / **`100.00%` orderbook** mutants |
 
 ## Replay in 3 Commands
 
@@ -95,15 +96,17 @@ Package {
 ## Full repository catalog
 
 <details>
-<summary><strong>All Blood Finance repositories (27 packages grouped by domain)</strong></summary>
+<summary><strong>All Blood Finance repositories (29 public packages grouped by domain)</strong></summary>
 
 ### Accounting, Consensus & Settlement
 - **[`blood-ledger`](https://github.com/blood-finance/blood-ledger)** — Double-entry kernel (`U128`, linked atomic batches, 2-phase holds, chained WAL v2 + CRC-32)
-- **[`tigerblood`](https://github.com/blood-finance/tigerblood)** — Standalone accounting server & 3/5-node `blood-vsr` cluster simulator (`v0.2.0`)
+- **[`tigerblood`](https://github.com/blood-finance/tigerblood)** — Non-blocking `Poll` accounting server, `TGB2`/`TBPR` HMAC-SHA256 auth & live 3/5-node VSR TCP cluster (`v0.3.0`)
 - **[`blood-vsr`](https://github.com/blood-finance/blood-vsr)** — Deterministic Viewstamped Replication state machine & VOPR fault simulator
+- **[`blood-solvency`](https://github.com/blood-finance/blood-solvency)** — Maxwell Merkle Sum Tree Proof-of-Solvency, `blood-ledger` bridge & 40.5 KiB 0-import WASM verifier
 - **[`blood-reconcile`](https://github.com/blood-finance/blood-reconcile)** — Permutation-invariant three-way settlement reconciliation & break classification
 
-### Markets, Exchange Protocols & Derivatives
+### Markets, AMM, Exchange Protocols & Derivatives
+- **[`blood-amm`](https://github.com/blood-finance/blood-amm)** — Zero-capability Uniswap v3 CLMM (`0.74×` faster than Rust `-O3`), Curve StableSwap, multi-hop router & 64.2 KiB 0-import WASM
 - **[`blood-exchange`](https://github.com/blood-finance/blood-exchange)** — Integrated Cash Equities (OUCH/ITCH) & Perpetual Futures (SBE/Margin) reference venue with bit-for-bit genesis replay
 - **[`blood-orderbook`](https://github.com/blood-finance/blood-orderbook)** — Integer-tick price-time CLOB matching engine (Limit, Market, IOC, FOK, Post-Only, STP)
 - **[`blood-fix`](https://github.com/blood-finance/blood-fix)** — FIX 4.2/4.4/FIXT.1.1 SOH parser, version-aware order/execution codecs & session state machine
@@ -127,7 +130,7 @@ Package {
 - **[`blood-local-rails`](https://github.com/blood-finance/blood-local-rails)** — Regional instant rails: AU NPP/Osko (BSB/PayID/ABN), US FedNow (`FDN`)/RTP, 41-country EPC SEPA Inst, UK FPS
 
 ### Crypto, EVM, Agentic HTTP 402 & Webhooks
-- **[`blood-evm`](https://github.com/blood-finance/blood-evm)** — Zero-capability (`caps: []`) Cancun Ethereum Virtual Machine, 423 KiB CLI tracer & 112 KiB 0-import WebAssembly engine (`61/61` ETH VMTests, `revm` parity)
+- **[`blood-evm`](https://github.com/blood-finance/blood-evm)** — Complete `caps: []` Cancun Ethereum Virtual Machine (`v0.2.0`, all 10 precompiles incl. pure-Blood BN254 & EIP-4844 KZG, `16,847/16,847` official EEST Cancun StateTests, 165 KiB 0-import WASM)
 - **[`blood-x402`](https://github.com/blood-finance/blood-x402)** — Offline EIP-3009 USDC signer (`x402_core`) & spend-capped HTTP 402 client/paywall (`x402_http`)
 - **[`blood-l402`](https://github.com/blood-finance/blood-l402)** — Lightning L402/LSAT macaroons, BOLT-11 `payment_hash` binding, HTTPS gate & `401`/`402` paywall
 - **[`blood-eth-abi`](https://github.com/blood-finance/blood-eth-abi)** — Anti-malleability Solidity ABI v2 (tight-packed non-overlapping offsets) & canonical Ethereum RLP
