@@ -2,7 +2,7 @@
 
 ## Pre-Alpha Status
 
-All `blood-finance` repositories are **experimental / pre-alpha**, built on pre-alpha `anomalyco/blood` (`v0.0.26`), and **have not undergone an independent third-party security audit**. Do not deploy them with real mainnet funds, production cardholder data, or live settlement money without an independent audit.
+All `blood-finance` repositories are **experimental / pre-alpha**, built on pre-alpha `anomalyco/blood` (`v0.0.28`), and **have not undergone an independent third-party security audit**. Do not deploy them with real mainnet funds, production cardholder data, or live settlement money without an independent audit.
 
 ## Reporting a Vulnerability
 
