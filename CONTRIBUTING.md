@@ -2,6 +2,8 @@
 
 Thank you for your interest in contributing to `blood-finance`! Bug reports, conformance test vectors, parser hardening, benchmarks, and roadmap proposals are welcome.
 
+> **Using a coding agent (or want the 30-second orientation)?** Read [AGENTS.md](https://github.com/blood-finance/.github/blob/main/AGENTS.md) and run `blood map .` in your target repository first.
+
 ## Core Engineering Principles
 
 1. **Preserve capability boundaries (`caps: []`):** Pure kernels, wire codecs, and offline signers declare `caps: []` and zero `needs { ... }` host services in production code. Side effects belong in separate adapter/server packages or behind Blood services.
@@ -11,7 +13,7 @@ Thank you for your interest in contributing to `blood-finance`! Bug reports, con
 
 ## Local Verification Checklist
 
-Run these commands on your target repository before opening a PR (tested on Blood `0.0.26`):
+Run these commands on your target repository before opening a PR (verified on Blood `0.0.28`):
 
 ```sh
 blood check --all-errors

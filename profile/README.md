@@ -88,7 +88,7 @@ Package {
 <summary>Capability &amp; verification methodology</summary>
 
 - Per Blood's package guide, `caps` constrains ambient host provisioning and dependency grants; caller-injected services (`blood-x402`, `blood-l402`) and `std.perf.now_ns()`/`dbg` sit outside manifest caps, and our pure libraries declare zero host-service `needs` in production code.
-- Every repository is checked locally on Blood `0.0.26` under `blood check --all-errors`, `blood lint` (`{"lexicon": true}`), `blood test` (VM, `--release --engine native`, `--release --guard=underflow`, `--release --asan`), `blood test --fuzz 5s`, and unfiltered mutation runs via [`jackrdye/blood-mutants`](https://github.com/jackrdye/blood-mutants).
+- Every repository is checked locally on Blood `0.0.28` under `blood check --all-errors`, `blood lint` (`{"lexicon": true}`), `blood test` (VM, `--release --engine native`, `--release --guard=underflow`, `--release --asan`), `blood test --fuzz 5s`, and unfiltered mutation runs via [`jackrdye/blood-mutants`](https://github.com/jackrdye/blood-mutants).
 - Every cross-language benchmark (`bench/compare/`) is reproducible locally against `rustc -O3` and Python with methodology caveats documented beside the numbers.
 
 </details>
@@ -153,6 +153,6 @@ Package {
 
 ## Contributing, Security & License
 
-- **Found a failing wire frame, rounding edge case, or invariant bug?** Open an issue with the minimal input — concrete reproducers are the highest-value contribution. See [CONTRIBUTING.md](https://github.com/blood-finance/.github/blob/main/CONTRIBUTING.md).
+- **Found a failing wire frame, rounding edge case, or invariant bug?** Open an issue with the minimal input — concrete reproducers are the highest-value contribution. See [CONTRIBUTING.md](https://github.com/blood-finance/.github/blob/main/CONTRIBUTING.md) and our agent-friendly quickstart [AGENTS.md](https://github.com/blood-finance/.github/blob/main/AGENTS.md).
 - **Security issues:** Report privately via GitHub Private Vulnerability Reporting (enabled on every repository) following [SECURITY.md](https://github.com/blood-finance/.github/blob/main/SECURITY.md).
 - **License:** All repositories are dual-licensed under **`MIT OR Apache-2.0`** ([LICENSE-MIT](https://github.com/blood-finance/.github/blob/main/LICENSE-MIT) / [LICENSE-APACHE](https://github.com/blood-finance/.github/blob/main/LICENSE-APACHE)).
